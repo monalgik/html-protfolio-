@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — CSS3 & Responsive Architecture</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#" class="logo">Portfolio</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme-btn" type="button" aria-label="Toggle dark mode">🌓</button>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="about">
+      <div class="hero-text">
+        <h1>Responsive Design with Modern CSS3</h1>
+        <p>Two-dimensional CSS Grid layouts, Flexbox component alignment, fluid typography, and light/dark theming.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Explore Work</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-hidden="true"></div>
+    </section>
+
+    <section id="work" class="projects">
+      <h2>Projects</h2>
+      <div class="bento-grid">
+        <article class="card featured">
+          <span class="badge">Featured</span>
+          <h3>Design Token System</h3>
+          <p>Custom CSS properties powering light and dark themes with smooth transitions.</p>
+        </article>
+        <article class="card">
+          <span class="badge">Grid</span>
+          <h3>Asymmetric Bento Layout</h3>
+          <p>Mobile-first single column expanding into multi-track rows and columns on larger screens.</p>
+        </article>
+        <article class="card">
+          <span class="badge">Flexbox</span>
+          <h3>Navigation & Actions</h3>
+          <p>Single-axis alignment for headers, buttons, and wrapped action groups.</p>
+        </article>
+        <article class="card wide">
+          <span class="badge">Responsive</span>
+          <h3>Fluid Scale & Breakpoints</h3>
+          <p>Uses clamp() for scalable type and min-width media queries for tablet and desktop viewports.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <span>Built with HTML5 & CSS3</span>
+      <div class="social-links">
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('theme-btn');
+    const rootEl = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme) {
+      rootEl.setAttribute('data-theme', savedTheme);
+    } else if (prefersDark) {
+      rootEl.setAttribute('data-theme', 'dark');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const nextTheme = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      rootEl.setAttribute('data-theme', nextTheme);
+      localStorage.setItem('theme', nextTheme);
+    });
+  </script>
+</body>
+</html>
